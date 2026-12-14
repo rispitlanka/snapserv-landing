@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { socials } from "@/lib/content";
 
 export function Icon({
   d,
@@ -54,5 +55,40 @@ export function SectionHeading({
         <p className={`max-w-2xl text-[17px] leading-relaxed ${light ? "text-[#E3EAFF]" : "text-muted"}`}>{text}</p>
       )}
     </div>
+  );
+}
+
+/** Footer social icons. Entries without a url are skipped. */
+export function SocialLinks({ size = 20, className = "" }: { size?: number; className?: string }) {
+  return (
+    <span className={`flex items-center gap-4 ${className}`}>
+      {socials
+        .filter((s) => s.url)
+        .map((s) => (
+          <a
+            key={s.name}
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Snapserve on ${s.name}`}
+            title={s.name}
+            className="text-sub transition-colors hover:text-brand"
+          >
+            <svg
+              width={size}
+              height={size}
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill={s.stroke ? "none" : "currentColor"}
+              stroke={s.stroke ? "currentColor" : "none"}
+              strokeWidth={s.stroke ? 2 : undefined}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={s.path} />
+            </svg>
+          </a>
+        ))}
+    </span>
   );
 }

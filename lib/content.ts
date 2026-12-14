@@ -3,6 +3,42 @@
 export const WHATSAPP_NUMBER = "94775527937";
 export const CONTACT_EMAIL = "info@rispit.com";
 
+// Demo requests from the "Book your free demo" form go to this inbox.
+export const DEMO_EMAIL = "sivarathans@gmail.com";
+
+/** Opens the visitor's email app with a ready-made message to DEMO_EMAIL. */
+export const demoMailLink = (subject: string, body: string) =>
+  `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+// Footer social links. Leave url empty to hide an icon (TikTok until there's a link).
+// path: filled 24×24 brand mark; stroke: true draws it as an outline instead.
+export const socials = [
+  {
+    name: "Facebook",
+    url: "https://www.facebook.com/rispitjaffna/",
+    path: "M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z",
+    stroke: false,
+  },
+  {
+    name: "Instagram",
+    url: "https://www.instagram.com/rispit_lk/",
+    path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z M17.5 6.5h.01",
+    stroke: true,
+  },
+  {
+    name: "TikTok",
+    url: "",
+    path: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+    stroke: false,
+  },
+  {
+    name: "YouTube",
+    url: "https://www.youtube.com/@Seatsnaps",
+    path: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+    stroke: false,
+  },
+] as const;
+
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
@@ -105,22 +141,17 @@ export const steps = [
 
 // PLACEHOLDERS — replace with real customer quotes before launch.
 export const testimonials = [
-  { init: "O1", name: "[Owner name]", role: "[Restaurant name], [City]", text: "[A short quote from a real customer — e.g. how closing the register got faster after switching.]" },
-  { init: "O2", name: "[Owner name]", role: "[Restaurant name], [City]", text: "[A short quote about stock — e.g. catching low-stock items before the dinner rush.]" },
-  { init: "O3", name: "[Owner name]", role: "[Restaurant name], [City]", text: "[A short quote about reports — e.g. finally knowing real monthly profit.]" },
+  { init: "S", name: "Sivarathan", role: "Owner, Rusichchatti · Nallur, Jaffna", text: "Every bill goes through Snapserve, so at the end of the day I know our sales without adding anything up." },
+  { init: "S", name: "Sivarathan", role: "Owner, Yarl Samayal · Nallur, Jaffna", text: "Staff advances and daily expenses are recorded right at the counter, so nothing gets missed at month end." },
 ];
 
-// PLACEHOLDERS — dummy restaurants. Swap for real logos (put image files in /public/logos).
+// Restaurants serving with Snapserve today. Shown as name tiles with a simple
+// icon; to use real logos, put image files in /public/logos and render them
+// in components/Logos.tsx and MobilePage.tsx.
 export const brands = [
-  { name: "Jaffna Spice House", font: "serif", icon: "M12 3c-4 3-6 6-6 9a6 6 0 0 0 12 0c0-3-2-6-6-9z M12 9v8" },
-  { name: "Kottu Corner", font: "condensed", icon: "M4 10h16 M6 10l2 10h8l2-10 M9 6l1 4 M15 6l-1 4" },
-  { name: "Lagoon Bites", font: "sans", icon: "M2 12c3-4 7-4 10 0s7 4 10 0 M2 17c3-4 7-4 10 0s7 4 10 0" },
-  { name: "Nallur Café", font: "script", icon: "M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 10h2a2 2 0 0 1 0 4h-2 M8 2v3 M12 2v3" },
-  { name: "The Curry Leaf", font: "serif", icon: "M5 19C5 10 11 4 20 4c0 9-6 15-15 15z M5 19 14 10" },
-  { name: "Palmyrah Grill", font: "condensed", icon: "M12 22V10 M12 10c-3-1-6 0-8 2 M12 10c3-1 6 0 8 2 M12 10c-1-3-3-5-6-6 M12 10c1-3 3-5 6-6" },
-  { name: "Seabreeze Kitchen", font: "sans", icon: "M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z M12 12v9 M8 21h8" },
-  { name: "Mango Tree Bistro", font: "script", icon: "M12 6c4 0 7 3 7 7s-3 8-7 8-7-4-7-8 3-7 7-7z M12 6c0-2 1-3 3-4" },
-  { name: "Vanni Kitchen", font: "condensed", icon: "M3 11h18 M5 11a7 7 0 0 0 14 0 M12 4v3 M9 5l1 2 M15 5l-1 2" },
+  { name: "Rusichchatti", font: "serif", icon: "M4 11h16 M5 11v3a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3 M2 11h2 M20 11h2 M9 8c0-2 1-2 1-4 M14 8c0-2 1-2 1-4" },
+  { name: "Yarl Samayal", font: "condensed", icon: "M5 19C5 10 11 4 20 4c0 9-6 15-15 15z M5 19 14 10" },
+  { name: "Bun Stop", font: "sans", icon: "M4 10a8 6 0 0 1 16 0z M3 14h18 M5 17h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" },
 ] as const;
 
 export const planPoints = [
@@ -145,7 +176,6 @@ export const mobile = {
     { n: "3", t: "Start serving", d: "Bill from day one and watch sales live." },
   ],
   planPoints: ["7-day free trial", "No setup fee", "Setup & staff training", "Cancel anytime · save yearly"],
-  logoCount: 5, // how many of `brands` to show on phones
   faqIndexes: [0, 2, 1, 6], // which `faqs` to show on phones
 };
 

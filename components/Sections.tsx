@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Icon, SectionHeading } from "./ui";
+import { Icon, SectionHeading, SocialLinks } from "./ui";
 import { Reveal } from "./Reveal";
 import { CONTACT_EMAIL, icons, planPoints, reports, steps, testimonials } from "@/lib/content";
 
@@ -96,9 +96,9 @@ export function Testimonials() {
         <Reveal>
           <SectionHeading eyebrow="From restaurant owners" title="What owners say after switching" />
         </Reveal>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="mx-auto grid w-full max-w-[880px] gap-5 md:grid-cols-2">
           {testimonials.map((q, i) => (
-            <Reveal key={q.init} delay={i * 0.08}>
+            <Reveal key={q.role} delay={i * 0.08}>
               <figure className="flex h-full flex-col gap-5 rounded-[18px] bg-page p-7">
                 <svg width="32" height="24" viewBox="0 0 32 24" fill="#BFCDFB" aria-hidden="true">
                   <path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h6v12zm18 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h6v12z" />
@@ -179,7 +179,8 @@ export function Footer() {
           <Image src="/logo.png" alt="Snapserve logo" width={32} height={32} />
           <span>© 2026 Snapserve A Product of Rispit | Build in Jaffna with ❤️</span>
         </span>
-        <span className="flex flex-wrap gap-6">
+        <span className="flex flex-wrap items-center gap-6">
+          <SocialLinks />
           {/* TODO: point this at your real privacy policy page */}
           <a href="/privacy" className="text-brand hover:underline">Privacy policy</a>
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand hover:underline">{CONTACT_EMAIL}</a>

@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, type FormEvent } from "react";
-import { Icon, Skeleton } from "./ui";
+import { Icon, Skeleton, SocialLinks } from "./ui";
 import { Reveal } from "./Reveal";
 import {
-  CONTACT_EMAIL, brands, faqs, featureGroups, icons, mobile, reports, testimonials, whatsappLink,
+  CONTACT_EMAIL, DEMO_EMAIL, brands, demoMailLink, faqs, featureGroups, icons, mobile, reports, testimonials, whatsappLink,
 } from "@/lib/content";
 
 /*
@@ -18,7 +18,6 @@ const fontClass: Record<string, string> = {
   serif: "font-[family-name:var(--font-serif-logo)] font-bold",
   condensed: "font-[family-name:var(--font-condensed-logo)] font-semibold",
   sans: "font-semibold",
-  script: "font-[family-name:var(--font-script-logo)]",
 };
 
 const h2 = "text-[26px] font-bold leading-tight tracking-[-0.5px]";
@@ -39,6 +38,7 @@ export function MobilePage() {
         <MobileDemo />
       </main>
       <footer className="flex flex-col items-center gap-2.5 border-t border-line bg-white px-4 pb-28 pt-6 text-center text-[12.5px] text-sub">
+        <SocialLinks size={22} className="gap-5 py-1" />
         <span>© 2026 Snapserve A Product of Rispit | Build in Jaffna with ❤️</span>
         <span className="flex gap-[18px]">
           <a href="/privacy" className="text-brand">Privacy policy</a>
@@ -299,7 +299,7 @@ function MobileSteps() {
 
 function MobileProof() {
   const q = testimonials[0];
-  const shown = brands.slice(0, mobile.logoCount);
+  const shown = brands;
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -327,7 +327,7 @@ function MobileProof() {
         </figure>
       </Reveal>
       <span className="mt-1.5 text-center text-[13px] font-semibold text-sub">Trusted by restaurants in Sri Lanka</span>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {shown.map((b) =>
           ready ? (
             <motion.div
@@ -349,10 +349,6 @@ function MobileProof() {
             </div>
           ),
         )}
-        <div className="flex h-[60px] items-center justify-center gap-1.5 rounded-xl border border-line">
-          <span className="text-[22px] font-bold text-brand">12+</span>
-          <span className="text-xs text-muted">restaurants</span>
-        </div>
       </div>
     </section>
   );
@@ -438,8 +434,9 @@ function MobileDemo() {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const text = ["Hi Snapserve, I'd like to book a demo.", `Name: ${data.get("name")}`, `Mobile: ${data.get("mobile")}`].join("\n");
-    window.open(whatsappLink(text), "_blank", "noopener");
+    const body = ["Hi Snapserve, I'd like to book a demo.", `Name: ${data.get("name")}`, `Mobile: ${data.get("mobile")}`].join("\n");
+    // Opens the visitor's email app with a ready-made message to DEMO_EMAIL.
+    window.location.href = demoMailLink(`Demo request — ${data.get("name")}`, body);
     setStatus("sending");
     setTimeout(() => setStatus("sent"), 700);
   }
@@ -487,7 +484,10 @@ function MobileDemo() {
                 <Icon d={icons.check} size={24} strokeWidth={2.5} />
               </motion.span>
               <div className="text-[17px] font-semibold">Thanks — we&apos;ll call you soon!</div>
-              <div className="text-[13px] text-muted">Send the WhatsApp message that just opened.</div>
+              <div className="text-[13px] text-muted">
+                Send the email that just opened. No email app? Write to{" "}
+                <a href={`mailto:${DEMO_EMAIL}`} className="font-medium text-brand">{DEMO_EMAIL}</a>.
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

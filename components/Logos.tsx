@@ -9,7 +9,6 @@ const fontClass: Record<string, string> = {
   serif: "font-[family-name:var(--font-serif-logo)] font-bold",
   condensed: "font-[family-name:var(--font-condensed-logo)] font-semibold",
   sans: "font-semibold",
-  script: "font-[family-name:var(--font-script-logo)]",
 };
 
 export function Logos() {
@@ -30,7 +29,7 @@ export function Logos() {
     <section className="bg-white px-5 pb-24 md:px-12">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-7">
         <span className="text-sm font-semibold text-sub">Restaurants already serving with Snapserve</span>
-        <div className="grid w-full grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid w-full max-w-[880px] grid-cols-1 gap-3.5 sm:grid-cols-3">
           {brands.map((b, i) =>
             ready ? (
               <motion.div
@@ -53,14 +52,6 @@ export function Logos() {
               </div>
             ),
           )}
-          <div className="flex h-24 items-center justify-center gap-2.5 rounded-[14px] border border-line bg-white p-4">
-            <span className="text-3xl font-bold leading-none text-brand">12+</span>
-            <span className="text-sm leading-snug text-muted">
-              restaurants
-              <br />
-              and growing
-            </span>
-          </div>
         </div>
       </div>
     </section>

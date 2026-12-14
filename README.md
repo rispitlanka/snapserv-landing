@@ -22,7 +22,7 @@ Deploys as-is to Vercel, Netlify or any Node host. Set `NEXT_PUBLIC_SITE_URL` to
 
 | What | File |
 | --- | --- |
-| All text, features, reports, FAQ, prices, WhatsApp number, email | `lib/content.ts` |
+| All text, features, reports, FAQ, prices, WhatsApp number, emails, social links | `lib/content.ts` (`socials`: leave a `url` empty to hide that icon) |
 | Colours (one brand blue) and fonts | `app/globals.css`, `app/layout.tsx` |
 | Page section order | `app/page.tsx` |
 | Hero + tabbed product preview | `components/Hero.tsx`; screenshots in `public/screens/` |
@@ -46,13 +46,12 @@ The hero's three tabs (owner dashboard, POS billing, cashier drawer) are real sc
 
 ## Demo form
 
-There's no backend: submitting opens WhatsApp with a ready-made message (name, mobile, best time) to the number in `lib/content.ts`. To store leads instead, replace the `window.open(...)` line in `components/DemoForm.tsx` with a `fetch()` to your API or a form service.
+There's no backend: submitting opens the visitor's email app with a ready-made message (name, mobile, best time) to `DEMO_EMAIL` in `lib/content.ts` (currently sivarathans@gmail.com). Visitors without an email app see the address to write to. To receive requests without relying on the visitor's email app, replace the `window.location.href = demoMailLink(...)` line in `components/DemoForm.tsx` and `components/MobilePage.tsx` with a `fetch()` to your API or a form service.
 
 ## Before going live — placeholders to replace
 
 - `testimonials` in `lib/content.ts` — real owner quotes.
-- `brands` in `lib/content.ts` — the 9 restaurants are made up. Put real logo images in `public/logos/` and show them with `<Image>` in `components/Logos.tsx`; then remove the Playfair Display, Oswald and Pacifico fonts from `app/layout.tsx`.
-- "12+ restaurants" in `components/Logos.tsx` — make sure it's accurate.
+- Restaurant logos (optional): `brands` in `lib/content.ts` lists the real customers (Rusichchatti, Yarl Samayal, Bun Stop) as name tiles. To show their actual logos, put image files in `public/logos/`, render them with `<Image>` in `components/Logos.tsx` and `components/MobilePage.tsx`, then remove the Playfair Display and Oswald fonts from `app/layout.tsx`.
 - FAQ answers in `[brackets]` in `lib/content.ts`.
 - Privacy policy text in `app/privacy/page.tsx`.
 - Yearly price, if you want it shown (pricing card in `components/Sections.tsx`).
