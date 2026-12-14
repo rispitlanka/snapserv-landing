@@ -1,15 +1,43 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Icon, Skeleton } from "./ui";
 import { icons, whatsappLink } from "@/lib/content";
-import { DashboardMock, PosMock, ShiftMock } from "./Mockups";
 
+/**
+ * Real screenshots of the Snapserve app (public/screens), taken with demo
+ * data for a made-up café, so no real restaurant's figures are shown.
+ */
 const tabs = [
-  { id: "dash", label: "Owner dashboard", title: "Dashboard" },
-  { id: "pos", label: "POS billing", title: "Front Counter · POS" },
-  { id: "shift", label: "Shift summary", title: "Current Account Summary" },
+  {
+    id: "dash",
+    label: "Owner dashboard",
+    title: "Dashboard",
+    src: "/screens/owner-dashboard.png",
+    width: 2400,
+    height: 1500,
+    alt: "Snapserve owner dashboard: total sales, expenses and purchases for the month, a 12-month sales trend and average sales by weekday",
+  },
+  {
+    id: "pos",
+    label: "POS billing",
+    title: "Front Counter · POS",
+    src: "/screens/pos-billing.png",
+    width: 2400,
+    height: 1500,
+    alt: "Snapserve POS billing screen: menu categories, menu items with prices, and the current order with quantities, total and Pay button",
+  },
+  {
+    id: "shift",
+    label: "Cashier drawer",
+    title: "Current Account Summary",
+    src: "/screens/drawer-account.png",
+    width: 2400,
+    height: 1228,
+    alt: "Snapserve cashier drawer summary: opening balance, cash sales, expenses and cash out, expected closing balance, register, cashier and order totals",
+  },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 
@@ -152,12 +180,26 @@ export function Hero() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.35 }}
                   >
-                    {tab === "dash" && <DashboardMock />}
-                    {tab === "pos" && <PosMock />}
-                    {tab === "shift" && <ShiftMock />}
+                    <Image
+                      src={active.src}
+                      width={active.width}
+                      height={active.height}
+                      alt={active.alt}
+                      sizes="(max-width: 1100px) 100vw, 1100px"
+                      priority={active.id === "dash"}
+                      className="block h-auto w-full"
+                    />
                   </motion.div>
                 )}
               </AnimatePresence>
+              {/* Fetch the other screenshots now (same sizes, so the same URLs) so switching tabs is instant. */}
+              <div className="hidden" aria-hidden>
+                {tabs
+                  .filter((t) => t.id !== tab)
+                  .map((t) => (
+                    <Image key={t.id} src={t.src} width={t.width} height={t.height} alt="" sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" />
+                  ))}
+              </div>
             </div>
           </div>
         </motion.div>
