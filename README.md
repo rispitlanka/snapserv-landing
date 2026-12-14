@@ -25,17 +25,21 @@ Deploys as-is to Vercel, Netlify or any Node host. Set `NEXT_PUBLIC_SITE_URL` to
 | All text, features, reports, FAQ, prices, WhatsApp number, email | `lib/content.ts` |
 | Colours (one brand blue) and fonts | `app/globals.css`, `app/layout.tsx` |
 | Page section order | `app/page.tsx` |
-| Hero + tabbed product preview | `components/Hero.tsx`, `components/Mockups.tsx` |
+| Hero + tabbed product preview | `components/Hero.tsx`; screenshots in `public/screens/` |
 | Feature filter buttons | `components/Features.tsx` |
 | Phone layout (under 768px) | `components/MobilePage.tsx` — short copy lives in `mobile` in `lib/content.ts` |
 | Demo form | `components/DemoForm.tsx` |
 | Page skeleton | `app/loading.tsx` |
 | Privacy policy page | `app/privacy/page.tsx` |
 
+## Product screenshots
+
+The hero's three tabs (owner dashboard, POS billing, cashier drawer) are real screenshots of the Snapserve app in `public/screens/`, taken with demo data for a made-up café ("Kadal Café") so no real restaurant's figures appear. To update one, replace the PNG with the same file name; if its size changes, update `width` and `height` in the `tabs` list in `components/Hero.tsx`.
+
 ## Animations and skeletons
 
 - Sections fade and slide up as they scroll into view (`components/Reveal.tsx`).
-- Hero: text staggers in, doodles pop in and wiggle on hover, the tab pill slides between tabs, and the dashboard chart line draws itself and the bars grow.
+- Hero: text staggers in, doodles pop in and wiggle on hover, and the tab pill slides between tabs.
 - Feature cards animate in when you change the filter; FAQ answers slide open.
 - Skeleton loading: the hero preview shows a skeleton on load and on each tab switch, the logo row shows skeleton tiles until fonts/logos load, the demo form shows a skeleton while sending, and `app/loading.tsx` is the page-level skeleton.
 - Everything respects the visitor's "reduce motion" setting.
