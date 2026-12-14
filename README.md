@@ -51,7 +51,7 @@ There's no backend: submitting opens the visitor's email app with a ready-made m
 ## Before going live — placeholders to replace
 
 - `testimonials` in `lib/content.ts` — real owner quotes.
-- Restaurant logos (optional): `brands` in `lib/content.ts` lists the real customers (Rusichchatti, Yarl Samayal, Bun Stop) as name tiles. To show their actual logos, put image files in `public/logos/`, render them with `<Image>` in `components/Logos.tsx` and `components/MobilePage.tsx`, then remove the Playfair Display and Oswald fonts from `app/layout.tsx`.
+- Restaurant logos: `brands` in `lib/content.ts` lists the real customers with their logo files in `public/logos/`. The count tile after them (`customerCount`, now "4+") should stay accurate.
 - FAQ answers in `[brackets]` in `lib/content.ts`.
 - Privacy policy text in `app/privacy/page.tsx`.
 - Yearly price, if you want it shown (pricing card in `components/Sections.tsx`).

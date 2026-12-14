@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Playfair_Display, Oswald } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -9,9 +9,6 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Used by the restaurant name tiles (components/Logos.tsx) — remove once real logo images are in.
-const playfair = Playfair_Display({ subsets: ["latin"], weight: "700", variable: "--font-serif-logo", display: "swap" });
-const oswald = Oswald({ subsets: ["latin"], weight: "600", variable: "--font-condensed-logo", display: "swap" });
 
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL to your live domain so WhatsApp/Facebook link previews work.
@@ -30,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${playfair.variable} ${oswald.variable}`}>
+    <html lang="en" className={`${poppins.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
