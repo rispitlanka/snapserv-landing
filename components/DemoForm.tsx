@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent } from "react";
 import { Icon, Skeleton } from "./ui";
 import { Reveal } from "./Reveal";
-import { icons, whatsappLink } from "@/lib/content";
+import { DEMO_EMAIL, demoMailLink, icons, whatsappLink } from "@/lib/content";
 
 type Status = "idle" | "sending" | "sent";
 
@@ -14,19 +14,20 @@ const inputCls =
 export function DemoForm() {
   const [status, setStatus] = useState<Status>("idle");
 
-  // No backend needed: the request is sent to your WhatsApp as a pre-filled message.
-  // Swap this for a fetch() to your own API or form service if you prefer.
+  // No backend needed: the request opens the visitor's email app with a
+  // ready-made message to DEMO_EMAIL. Swap this for a fetch() to your own
+  // API or a form service to receive requests without the email app.
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const text = [
+    const body = [
       "Hi Snapserve, I'd like to book a demo.",
       `Name: ${data.get("name")}`,
       `Mobile: ${data.get("mobile")}`,
       `Best time to call: ${data.get("time")}`,
     ].join("\n");
-    // Open WhatsApp straight away (inside the click) so pop-up blockers allow it.
-    window.open(whatsappLink(text), "_blank", "noopener");
+    // Open the email app straight away (inside the submit) so browsers allow it.
+    window.location.href = demoMailLink(`Demo request — ${data.get("name")}`, body);
     setStatus("sending");
     setTimeout(() => setStatus("sent"), 700);
   }
@@ -112,7 +113,10 @@ export function DemoForm() {
                     <Icon d={icons.check} size={28} strokeWidth={2.5} />
                   </motion.span>
                   <div className="text-xl font-semibold">Thanks — we&apos;ll call you soon!</div>
-                  <div className="text-sm text-muted">Send the WhatsApp message that just opened and we&apos;ll ring you in the time slot you picked.</div>
+                  <div className="text-sm text-muted">
+                    Send the email that just opened and we&apos;ll ring you in the time slot you picked. If no email app opened, write to{" "}
+                    <a href={`mailto:${DEMO_EMAIL}`} className="font-medium text-brand hover:underline">{DEMO_EMAIL}</a>.
+                  </div>
                   <button onClick={() => setStatus("idle")} className="mt-2 text-sm font-medium text-brand hover:underline">
                     Send another request
                   </button>
