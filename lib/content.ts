@@ -141,18 +141,20 @@ export const steps = [
 
 // PLACEHOLDERS — replace with real customer quotes before launch.
 export const testimonials = [
-  { init: "S", name: "Sivarathan", role: "Owner, Rusichchatti · Nallur, Jaffna", text: "Every bill goes through Snapserve, so at the end of the day I know our sales without adding anything up." },
-  { init: "S", name: "Sivarathan", role: "Owner, Yarl Samayal · Nallur, Jaffna", text: "Staff advances and daily expenses are recorded right at the counter, so nothing gets missed at month end." },
+  { init: "SM", logo: "/logos/rusichchatti.png", name: "Siva Mathi", role: "Owner, Rusichchatti · Aanaipanthi Junction, Jaffna", text: "Every bill goes through Snapserve, so at the end of the day I know our sales without adding anything up." },
+  { init: "SM", logo: "/logos/yarl-samayal.png", name: "Siva Mathi", role: "Owner, Yarl Samayal · Aanaipanthi Junction, Jaffna", text: "Staff advances and daily expenses are recorded right at the counter, so nothing gets missed at month end." },
+  { init: "BS", logo: "/logos/bun-stop.png", name: "Bun Stop", role: "", text: "Orders come in fast at the counter, and Snapserve keeps up. The kitchen gets the ticket straight away and the bill is ready when the customer is." },
 ];
 
-// Restaurants serving with Snapserve today. Shown as name tiles with a simple
-// icon; to use real logos, put image files in /public/logos and render them
-// in components/Logos.tsx and MobilePage.tsx.
+// Restaurants serving with Snapserve today, with their logos (public/logos).
 export const brands = [
-  { name: "Rusichchatti", font: "serif", icon: "M4 11h16 M5 11v3a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3 M2 11h2 M20 11h2 M9 8c0-2 1-2 1-4 M14 8c0-2 1-2 1-4" },
-  { name: "Yarl Samayal", font: "condensed", icon: "M5 19C5 10 11 4 20 4c0 9-6 15-15 15z M5 19 14 10" },
-  { name: "Bun Stop", font: "sans", icon: "M4 10a8 6 0 0 1 16 0z M3 14h18 M5 17h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" },
+  { name: "Rusichchatti", logo: "/logos/rusichchatti.png" },
+  { name: "Yarl Samayal", logo: "/logos/yarl-samayal.png" },
+  { name: "Bun Stop", logo: "/logos/bun-stop.png" },
 ] as const;
+
+// The count tile shown after the logos.
+export const customerCount = "4+";
 
 export const planPoints = [
   "POS with tables, waiters, KOT and delivery",

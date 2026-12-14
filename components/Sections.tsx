@@ -96,19 +96,23 @@ export function Testimonials() {
         <Reveal>
           <SectionHeading eyebrow="From restaurant owners" title="What owners say after switching" />
         </Reveal>
-        <div className="mx-auto grid w-full max-w-[880px] gap-5 md:grid-cols-2">
+        <div className={`mx-auto grid w-full gap-5 ${testimonials.length > 2 ? "max-w-[1200px] md:grid-cols-3" : "max-w-[880px] md:grid-cols-2"}`}>
           {testimonials.map((q, i) => (
-            <Reveal key={q.role} delay={i * 0.08}>
+            <Reveal key={`${q.name}-${q.role}`} delay={i * 0.08}>
               <figure className="flex h-full flex-col gap-5 rounded-[18px] bg-page p-7">
                 <svg width="32" height="24" viewBox="0 0 32 24" fill="#BFCDFB" aria-hidden="true">
                   <path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h6v12zm18 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h6v12z" />
                 </svg>
                 <blockquote className="flex-1 text-base leading-relaxed">{q.text}</blockquote>
                 <figcaption className="flex items-center gap-3">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-[#DCE4FD] font-bold text-brand">{q.init}</span>
+                  {q.logo ? (
+                    <Image src={q.logo} alt="" width={48} height={48} className="size-12 shrink-0 rounded-full border border-line bg-white object-contain" />
+                  ) : (
+                    <span className="flex size-12 items-center justify-center rounded-full bg-[#DCE4FD] font-bold text-brand">{q.init}</span>
+                  )}
                   <span className="flex flex-col">
                     <span className="text-[15px] font-semibold">{q.name}</span>
-                    <span className="text-[13px] text-sub">{q.role}</span>
+                    {q.role ? <span className="text-[13px] text-sub">{q.role}</span> : null}
                   </span>
                 </figcaption>
               </figure>

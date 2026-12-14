@@ -6,7 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Icon, Skeleton, SocialLinks } from "./ui";
 import { Reveal } from "./Reveal";
 import {
-  CONTACT_EMAIL, DEMO_EMAIL, brands, demoMailLink, faqs, featureGroups, icons, mobile, reports, testimonials, whatsappLink,
+  CONTACT_EMAIL, DEMO_EMAIL, brands, customerCount, demoMailLink, faqs, featureGroups, icons, mobile, reports, testimonials, whatsappLink,
 } from "@/lib/content";
 
 /*
@@ -14,11 +14,6 @@ import {
  * so they never clash with the desktop sections, which are hidden on phones.
  */
 
-const fontClass: Record<string, string> = {
-  serif: "font-[family-name:var(--font-serif-logo)] font-bold",
-  condensed: "font-[family-name:var(--font-condensed-logo)] font-semibold",
-  sans: "font-semibold",
-};
 
 const h2 = "text-[26px] font-bold leading-tight tracking-[-0.5px]";
 const eyebrow = "text-xs font-semibold uppercase tracking-[1.4px]";
@@ -318,37 +313,43 @@ function MobileProof() {
           </svg>
           <blockquote className="text-[15px] leading-relaxed">{q.text}</blockquote>
           <figcaption className="flex items-center gap-2.5">
-            <span className="flex size-10 items-center justify-center rounded-full bg-[#DCE4FD] text-[13px] font-bold text-brand">{q.init}</span>
+            {q.logo ? (
+              <Image src={q.logo} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full border border-line bg-white object-contain" />
+            ) : (
+              <span className="flex size-10 items-center justify-center rounded-full bg-[#DCE4FD] text-[13px] font-bold text-brand">{q.init}</span>
+            )}
             <span className="flex flex-col">
               <span className="text-sm font-semibold">{q.name}</span>
-              <span className="text-xs text-sub">{q.role}</span>
+              {q.role ? <span className="text-xs text-sub">{q.role}</span> : null}
             </span>
           </figcaption>
         </figure>
       </Reveal>
       <span className="mt-1.5 text-center text-[13px] font-semibold text-sub">Trusted by restaurants in Sri Lanka</span>
-      <div className="grid grid-cols-1 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {shown.map((b) =>
           ready ? (
             <motion.div
               key={b.name}
-              role="img"
-              aria-label={`${b.name} logo`}
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="flex h-[60px] items-center justify-center gap-[7px] rounded-xl border border-line px-2 text-center text-muted"
+              className="flex h-[92px] flex-col items-center justify-center gap-1.5 rounded-xl border border-line px-2 text-center"
             >
-              <Icon d={b.icon} size={18} className="shrink-0" />
-              <span className={`text-[13.5px] leading-tight ${fontClass[b.font]}`}>{b.name}</span>
+              <Image src={b.logo} alt={`${b.name} logo`} width={48} height={48} className="size-12 rounded-lg object-contain" />
+              <span className="text-[12.5px] font-semibold leading-tight text-ink">{b.name}</span>
             </motion.div>
           ) : (
-            <div key={b.name} className="flex h-[60px] items-center justify-center gap-2 rounded-xl border border-line">
-              <Skeleton className="size-5 rounded-full" />
-              <Skeleton className="h-3.5 w-20" />
+            <div key={b.name} className="flex h-[92px] flex-col items-center justify-center gap-2 rounded-xl border border-line">
+              <Skeleton className="size-12 rounded-lg" />
+              <Skeleton className="h-3 w-16" />
             </div>
           ),
         )}
+        <div className="flex h-[92px] flex-col items-center justify-center gap-0.5 rounded-xl border border-line">
+          <span className="text-[26px] font-bold leading-none text-brand">{customerCount}</span>
+          <span className="text-xs text-muted">restaurants and growing</span>
+        </div>
       </div>
     </section>
   );
