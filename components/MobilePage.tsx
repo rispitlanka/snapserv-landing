@@ -122,11 +122,19 @@ function MobileHero() {
         <a href="#m-demo" className="flex h-[52px] items-center justify-center rounded-xl bg-brand font-semibold text-white active:scale-[0.97]">
           Book a Free Demo
         </a>
-        <a href={whatsappLink()} className="flex h-[52px] items-center justify-center gap-2 rounded-xl border-[1.5px] border-wa bg-white font-semibold text-wa active:scale-[0.97]">
-          <Icon d={icons.whatsapp} size={18} />
-          Chat on WhatsApp
+        <a
+          href="https://demo.snapserve.shop/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-[52px] items-center justify-center gap-2 rounded-xl border-[1.5px] border-brand bg-white font-semibold text-brand active:scale-[0.97]"
+        >
+          See Demo in action
+          <Icon d={icons.arrowRight} size={18} />
         </a>
       </motion.div>
+      <p className="text-center text-[13px] text-muted">
+        Live demo of Rusichchatti · owner Sivarathan
+      </p>
       <motion.div {...up(0.22)} className="text-center text-[13px] text-muted">
         <b className="text-ink">7-day free trial</b> · No setup fee · Cancel anytime
       </motion.div>

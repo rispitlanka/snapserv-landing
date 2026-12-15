@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Icon, Skeleton } from "./ui";
-import { icons, whatsappLink } from "@/lib/content";
+import { icons } from "@/lib/content";
 
 /**
  * Real screenshots of the Snapserve app (public/screens), taken with demo
@@ -119,11 +119,19 @@ export function Hero() {
             Book a Free Demo
             <Icon d={icons.arrowRight} size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
-          <a href={whatsappLink()} className="inline-flex items-center gap-2.5 rounded-xl bg-wa px-7 py-4 font-semibold text-white transition hover:bg-wa-dark">
-            <Icon d={icons.whatsapp} size={18} />
-            Chat on WhatsApp
+          <a
+            href="https://demo.snapserve.shop/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 rounded-xl border-[1.5px] border-brand bg-white px-7 py-4 font-semibold text-brand transition hover:bg-brand-tint"
+          >
+            See Demo in action
+            <Icon d={icons.arrowRight} size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
         </motion.div>
+        <p className="text-sm text-muted">
+          Live demo of Rusichchatti · owner Sivarathan
+        </p>
 
         <motion.div {...fadeUp(0.3)} className="text-sm text-muted">
           <b className="text-ink">7-day free trial</b> · LKR 5,000 / month per restaurant · No setup fee · Cancel anytime

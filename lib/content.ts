@@ -141,7 +141,7 @@ export const steps = [
 
 // PLACEHOLDERS — replace with real customer quotes before launch.
 export const testimonials = [
-  { init: "SM", logo: "/logos/rusichchatti.png", name: "Siva Mathi", role: "Owner, Rusichchatti · Aanaipanthi Junction, Jaffna", text: "Every bill goes through Snapserve, so at the end of the day I know our sales without adding anything up." },
+  { init: "S", logo: "/logos/rusichchatti.png", name: "Sivarathan", role: "Owner, Rusichchatti · Aanaipanthi Junction, Jaffna", text: "Every bill goes through Snapserve, so at the end of the day I know our sales without adding anything up." },
   { init: "SM", logo: "/logos/yarl-samayal.png", name: "Siva Mathi", role: "Owner, Yarl Samayal · Aanaipanthi Junction, Jaffna", text: "Staff advances and daily expenses are recorded right at the counter, so nothing gets missed at month end." },
   { init: "BS", logo: "/logos/bun-stop.png", name: "Bun Stop", role: "", text: "Orders come in fast at the counter, and Snapserve keeps up. The kitchen gets the ticket straight away and the bill is ready when the customer is." },
 ];
